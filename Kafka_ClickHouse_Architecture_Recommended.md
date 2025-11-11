@@ -75,37 +75,6 @@ This approach implements a **scalable, future-proof data-ingestion pipeline** th
   error.tolerance: # Error handling strategy
   ```
 
-### 3.4 ClickHouse
-
-**Role:** Data Warehouse & Serving Layer
-
-#### Data Flow Within ClickHouse:
-
-```
-Staging Tables → Materialized Views → Serving Tables
-```
-
-- **📥 Staging Tables:** Raw ingested data (append-only)
-- **🔄 Materialized Views:** Transform and load data into serving tables (e.g., ReplacingMergeTree for upserts)
-- **📤 Serving Tables:** Queried by downstream analytics or APIs
-- **⚡ ClickHouse Proxy:** Remains for synchronous operations only
-
-### 3.5 Monitoring & Governance
-
-**Observability:**
-
-- **Kafka & Connect Metrics:** Lag, throughput, DLQ counts
-- **ClickHouse Metrics:** Parts/merges, insert latency
-
-**Security:**
-
-- TLS/mTLS enabled
-- Secrets managed via Vault or Kubernetes Secrets
-
-**Governance:**
-
-- Schema Registry to enforce event contracts
-
 ---
 
 ## 📐 4. Data Flow Diagram
